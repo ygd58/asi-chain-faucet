@@ -1,3 +1,4 @@
+use crate::api::address::validate_vault_address;
 use crate::{
     api::models::{ApiResult, ErrorResponse, TransferRequest, TransferResponse},
     services::{
@@ -12,7 +13,6 @@ use axum::{
     response::{IntoResponse, Json, Response},
     Json as RequestJson,
 };
-use node_cli::vault::validate_address;
 use std::time::Duration;
 
 #[axum::debug_handler]
@@ -20,7 +20,7 @@ pub async fn transfer_handler(
     State(state): State<AppState>,
     RequestJson(request): RequestJson<TransferRequest>,
 ) -> ApiResult<TransferResponse> {
-    validate_address(&request.to_address).map_err(|error| {
+    validate_vault_address(&request.to_address).map_err(|error| {
         (
             StatusCode::BAD_REQUEST,
             Json(ErrorResponse::validation_error(&error.to_string())),

@@ -1204,7 +1204,7 @@ mod claim_tests {
         let prepared = prepared_transfer(queue.endpoint());
         let signed = serde_json::to_vec(&prepared).unwrap();
         let id = ClaimNode::deploy_id(&node, &signed).unwrap();
-        let address = "1111222222222222222222222222222222222222";
+        let address = "1111Wwn1tXjtjcZPXeezDaery4bynw7NTv3msUqnYTSsStvthPDvq";
         let root = std::env::temp_dir().join(format!("faucet-claims-{}", uuid::Uuid::new_v4()));
         let claims = crate::services::claims::ClaimStore::open(&root, "A")
             .await

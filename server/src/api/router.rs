@@ -19,6 +19,9 @@ use tower_http::{
     timeout::TimeoutLayer,
 };
 
+/// A transfer body is one short JSON object; 1 KiB leaves ample headroom.
+const MAX_REQUEST_BODY_BYTES: usize = 1024;
+
 async fn preflight() -> impl IntoResponse {
     StatusCode::NO_CONTENT
 }
@@ -64,7 +67,7 @@ pub fn create_router(state: AppState) -> Router {
     // before the handler can return the original signed ID on an unknown outcome.
     api_routes
         .layer(cors)
-        .layer(RequestBodyLimitLayer::new(1024 * 1024))
+        .layer(RequestBodyLimitLayer::new(MAX_REQUEST_BODY_BYTES))
         .layer(RequestIdLayer::new())
         .layer(CompressionLayer::new())
         .with_state(state)
